@@ -7,7 +7,6 @@ const DEFAULT_PROGRESS = {
   bookmarkedAlgorithms: [],
   quizCorrect: 0,
   quizTotal: 0,
-  theme: 'cyber-dark',
   preferredLanguage: 'python',
 };
 
@@ -33,12 +32,6 @@ export function saveUserProgress(progress) {
   } catch {
     // Ignore storage quota errors
   }
-}
-
-export function updateThemePreference(progress, theme) {
-  const next = { ...progress, theme };
-  saveUserProgress(next);
-  return next;
 }
 
 export function updateLanguagePreference(progress, preferredLanguage) {

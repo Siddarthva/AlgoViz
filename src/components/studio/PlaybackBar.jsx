@@ -105,11 +105,10 @@ export function PlaybackBar({
             onClick={onTogglePlay}
             title="Play / Pause (Space)"
             aria-label={isPlaying ? 'Pause animation' : 'Play animation'}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg font-semibold text-xs transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg font-semibold text-xs transition-all cursor-pointer"
             style={{
               backgroundColor: theme.primary,
-              color: theme.isDark ? '#060913' : '#ffffff',
-              boxShadow: `0 0 18px ${theme.primaryGlow}`,
+              color: theme.bg,
             }}
           >
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -128,10 +127,10 @@ export function PlaybackBar({
           </button>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap max-w-full">
           {/* Speed pills */}
           <div
-            className="inline-flex items-center rounded-lg p-0.5 gap-0.5"
+            className="inline-flex items-center rounded-lg p-0.5 gap-0.5 overflow-x-auto max-w-full"
             style={{ backgroundColor: theme.bgElevated, border: `1px solid ${theme.border}` }}
             role="group"
             aria-label="Playback speed"
@@ -147,8 +146,8 @@ export function PlaybackBar({
                   title={`Speed ${opt.label} (Key ${opt.shortcut})`}
                   className="px-2 py-1 rounded text-[11px] font-mono font-medium cursor-pointer"
                   style={{
-                    backgroundColor: active ? theme.accent : 'transparent',
-                    color: active ? '#ffffff' : theme.textMuted,
+                    backgroundColor: active ? theme.primary : 'transparent',
+                    color: active ? theme.bg : theme.textMuted,
                   }}
                 >
                   {opt.label}

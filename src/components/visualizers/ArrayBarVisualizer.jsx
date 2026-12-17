@@ -36,7 +36,7 @@ export function ArrayBarVisualizer({ step, theme, compact = false }) {
     pointersByIndex[p.index].push(p);
   });
 
-  const heightClass = compact ? 'h-40' : 'h-56';
+  const heightClass = compact ? 'h-36 sm:h-40' : 'h-44 sm:h-56';
 
   return (
     <div className="w-full space-y-4">

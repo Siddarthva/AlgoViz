@@ -6,7 +6,6 @@ import {
   Command,
   Download,
   HelpCircle,
-  Home,
   Menu,
   Share2,
   Sparkles,
@@ -14,7 +13,6 @@ import {
   X,
 } from 'lucide-react';
 import { CATEGORIES } from '../../types/algorithm';
-import { ThemeSwitcher } from '../common/ThemeSwitcher';
 import { ComplexityLab } from '../common/ComplexityLab';
 import { VisualizerRouter } from '../visualizers/VisualizerRouter';
 import { PlaybackBar } from './PlaybackBar';
@@ -37,8 +35,6 @@ export function StudioShell({
   mode,
   onChangeMode,
   theme,
-  themeId,
-  onSelectTheme,
   progress,
   onMarkComplete,
   onToggleBookmark,
@@ -248,26 +244,22 @@ export function StudioShell({
   const sidebarContent = (
     <div className="flex flex-col h-full">
       <div className="p-4 border-b flex items-center justify-between" style={{ borderColor: theme.border }}>
-        <button
-          type="button"
-          onClick={() => onChangeMode('landing')}
-          className="flex items-center gap-2 text-left cursor-pointer"
-        >
+        <div className="flex items-center gap-2.5">
           <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-black text-sm"
-            style={{ backgroundColor: theme.primary, color: theme.isDark ? '#060913' : '#fff' }}
+            className="w-7 h-7 rounded-md flex items-center justify-center font-mono font-bold text-xs"
+            style={{ backgroundColor: theme.primary, color: theme.bg }}
           >
             AV
           </div>
           <div>
-            <div className="font-bold text-sm tracking-tight" style={{ color: theme.text }}>
-              AlgoViz Studio
+            <div className="font-semibold text-sm tracking-tight" style={{ color: theme.text }}>
+              AlgoViz
             </div>
             <div className="text-[10px] font-mono uppercase" style={{ color: theme.textMuted }}>
-              {progress.completedAlgorithms.length}/{algorithms.length} Mastered
+              {progress.completedAlgorithms.length}/{algorithms.length} Done
             </div>
           </div>
-        </button>
+        </div>
         <button
           type="button"
           onClick={() => setMobileNavOpen(false)}
@@ -376,10 +368,10 @@ export function StudioShell({
   );
 
   return (
-    <div className="min-h-screen flex" style={{ backgroundColor: theme.bg, color: theme.text }}>
+    <div className="min-h-screen w-full max-w-full flex overflow-x-hidden" style={{ backgroundColor: theme.bg, color: theme.text }}>
       {/* Desktop Sidebar */}
       <aside
-        className="hidden lg:block w-72 shrink-0 border-r sticky top-0 h-screen"
+        className="hidden lg:block w-64 shrink-0 border-r sticky top-0 h-screen"
         style={{ backgroundColor: theme.surface, borderColor: theme.border }}
       >
         {sidebarContent}
@@ -389,11 +381,11 @@ export function StudioShell({
       {mobileNavOpen && (
         <div className="fixed inset-0 z-40 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/60"
+            className="fixed inset-0 bg-black/70"
             onClick={() => setMobileNavOpen(false)}
           />
           <aside
-            className="relative z-10 w-72 max-w-[85vw] h-full border-r"
+            className="relative z-10 w-68 max-w-[82vw] h-full border-r"
             style={{ backgroundColor: theme.surface, borderColor: theme.border }}
           >
             {sidebarContent}
@@ -405,64 +397,66 @@ export function StudioShell({
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Toolbar */}
         <header
-          className="sticky top-0 z-20 px-4 py-2.5 border-b flex items-center justify-between gap-2 flex-wrap"
+          className="sticky top-0 z-20 px-3 sm:px-4 py-2.5 border-b flex items-center justify-between gap-2 flex-wrap"
           style={{
-            backgroundColor: `${theme.surface}ee`,
+            backgroundColor: `${theme.bg}e6`,
             borderColor: theme.border,
             backdropFilter: 'blur(10px)',
           }}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               className="lg:hidden p-2 rounded-lg"
-              style={{ backgroundColor: theme.bgElevated, border: `1px solid ${theme.border}`, color: theme.text }}
+              style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}`, color: theme.text }}
               aria-label="Open curriculum sidebar"
             >
               <Menu className="w-4 h-4" />
             </button>
+
             <button
               type="button"
-              onClick={() => onChangeMode('landing')}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
-              style={{ backgroundColor: theme.bgElevated, border: `1px solid ${theme.border}`, color: theme.text }}
+              onClick={onOpenPalette}
+              className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs cursor-pointer"
+              style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}`, color: theme.textMuted }}
+              aria-label="Search algorithms"
             >
-              <Home className="w-3.5 h-3.5" style={{ color: theme.primary }} />
-              <span className="hidden sm:inline">Curriculum</span>
+              <Command className="w-3.5 h-3.5" style={{ color: theme.primary }} />
+              <span className="hidden xs:inline">Search</span>
             </button>
 
             <button
               type="button"
               onClick={() => onChangeMode(mode === 'versus' ? 'studio' : 'versus')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-all"
               style={{
-                backgroundColor: mode === 'versus' ? theme.secondary : theme.bgElevated,
-                color: mode === 'versus' ? '#ffffff' : theme.text,
-                border: `1px solid ${mode === 'versus' ? theme.secondary : theme.border}`,
+                backgroundColor: mode === 'versus' ? theme.primary : theme.surface,
+                color: mode === 'versus' ? theme.bg : theme.text,
+                border: `1px solid ${mode === 'versus' ? theme.primary : theme.border}`,
               }}
             >
               <Swords className="w-3.5 h-3.5" />
-              <span>Versus Arena</span>
+              <span>{mode === 'versus' ? 'Back to Studio' : 'Versus'}</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             {mode === 'studio' && (
               <>
                 <button
                   type="button"
                   onClick={() => setQuizEnabled((q) => !q)}
                   aria-pressed={quizEnabled}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
                   style={{
-                    backgroundColor: quizEnabled ? `${theme.accent}26` : theme.bgElevated,
-                    color: quizEnabled ? theme.accent : theme.textMuted,
-                    border: `1px solid ${quizEnabled ? theme.accent : theme.border}`,
+                    backgroundColor: quizEnabled ? theme.primary : theme.surface,
+                    color: quizEnabled ? theme.bg : theme.textMuted,
+                    border: `1px solid ${quizEnabled ? theme.primary : theme.border}`,
                   }}
                 >
                   <HelpCircle className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Predict Mode</span>
+                  <span className="hidden md:inline">Predict</span>
                 </button>
 
                 <button
@@ -470,9 +464,9 @@ export function StudioShell({
                   onClick={handleShareUrl}
                   title="Copy shareable link with current input & step"
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
-                  style={{ backgroundColor: theme.bgElevated, border: `1px solid ${theme.border}`, color: theme.text }}
+                  style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}`, color: theme.text }}
                 >
-                  <Share2 className="w-3.5 h-3.5" style={{ color: theme.primary }} />
+                  <Share2 className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">{copiedShare ? 'Copied!' : 'Share'}</span>
                 </button>
 
@@ -481,9 +475,9 @@ export function StudioShell({
                   onClick={handleExportTrace}
                   title="Export trace summary & code as Markdown"
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
-                  style={{ backgroundColor: theme.bgElevated, border: `1px solid ${theme.border}`, color: theme.text }}
+                  style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}`, color: theme.text }}
                 >
-                  <Download className="w-3.5 h-3.5" style={{ color: theme.success }} />
+                  <Download className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Export</span>
                 </button>
               </>
@@ -491,57 +485,55 @@ export function StudioShell({
 
             <div
               className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono"
-              style={{ backgroundColor: theme.bgElevated, border: `1px solid ${theme.border}` }}
+              style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}` }}
               title="XP & Active Recall Accuracy"
             >
-              <Sparkles className="w-3.5 h-3.5" style={{ color: theme.warning }} />
+              <Sparkles className="w-3.5 h-3.5" style={{ color: theme.primary }} />
               <span style={{ color: theme.text }}>{progress.xp} XP</span>
               {progress.quizTotal > 0 && (
-                <span style={{ color: theme.success }}>• {quizAccuracy}%</span>
+                <span style={{ color: theme.textMuted }}>• {quizAccuracy}%</span>
               )}
             </div>
-
-            <ThemeSwitcher theme={theme} currentThemeId={themeId} onSelectTheme={onSelectTheme} />
           </div>
         </header>
 
         {/* Main Workspace Body */}
-        <main className="flex-1 p-4 lg:p-5">
+        <main className="flex-1 p-3 sm:p-4 lg:p-5 min-w-0">
           {mode === 'versus' ? (
             <VersusArena algorithms={algorithms} theme={theme} />
           ) : (
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 sm:gap-4 items-start">
               {/* Left/Top Visualization Stage */}
-              <div className="xl:col-span-7 space-y-3">
+              <div className="xl:col-span-7 space-y-3 min-w-0">
                 {/* Algorithm Header Card */}
                 <div
-                  className="rounded-xl px-4 py-3 flex items-center justify-between gap-3 flex-wrap"
+                  className="rounded-xl px-3.5 sm:px-4 py-3 flex items-center justify-between gap-3 flex-wrap"
                   style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}` }}
                 >
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h1 className="text-lg font-bold m-0" style={{ color: theme.text }}>
+                      <h1 className="text-base sm:text-lg font-semibold tracking-tight m-0" style={{ color: theme.text }}>
                         {algorithm?.name}
                       </h1>
                       <span
                         className="text-[11px] font-mono px-2 py-0.5 rounded"
-                        style={{ backgroundColor: `${theme.primary}20`, color: theme.primary }}
+                        style={{ backgroundColor: theme.bgElevated, color: theme.text, border: `1px solid ${theme.border}` }}
                       >
                         {algorithm?.complexity?.timeAverage}
                       </span>
                       <span
                         className="text-[11px] font-mono px-2 py-0.5 rounded"
-                        style={{ backgroundColor: `${theme.accent}20`, color: theme.accent }}
+                        style={{ backgroundColor: theme.bgElevated, color: theme.textMuted, border: `1px solid ${theme.border}` }}
                       >
                         {algorithm?.patternName}
                       </span>
                     </div>
-                    <p className="text-xs m-0 mt-1" style={{ color: theme.textMuted }}>
-                      Shortcuts: <code className="px-1">Space</code> Play/Pause • <code className="px-1">←/→</code> Step • <code className="px-1">R</code> Reset • <code className="px-1">1-5</code> Speed
+                    <p className="hidden sm:block text-[11px] m-0 mt-1 font-mono" style={{ color: theme.textMuted }}>
+                      Space: Play/Pause • ←/→: Step • R: Reset • 1-5: Speed
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => onToggleBookmark(algorithm.id)}
@@ -550,7 +542,7 @@ export function StudioShell({
                       style={{
                         backgroundColor: theme.bgElevated,
                         border: `1px solid ${theme.border}`,
-                        color: isBookmarked ? theme.warning : theme.textMuted,
+                        color: isBookmarked ? theme.primary : theme.textMuted,
                       }}
                     >
                       <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-current' : ''}`} />
@@ -558,35 +550,35 @@ export function StudioShell({
                     <button
                       type="button"
                       onClick={() => onMarkComplete(algorithm.id)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
                       style={{
-                        backgroundColor: isCompleted ? `${theme.success}22` : theme.bgElevated,
-                        color: isCompleted ? theme.success : theme.text,
-                        border: `1px solid ${isCompleted ? theme.success : theme.border}`,
+                        backgroundColor: isCompleted ? theme.primary : theme.bgElevated,
+                        color: isCompleted ? theme.bg : theme.text,
+                        border: `1px solid ${isCompleted ? theme.primary : theme.border}`,
                       }}
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{isCompleted ? 'Mastered' : 'Mark Done'}</span>
+                      <span>{isCompleted ? 'Done' : 'Mark Done'}</span>
                     </button>
                   </div>
                 </div>
 
                 {/* Active Step Narrative Banner */}
                 <div
-                  className="rounded-xl px-4 py-3 flex items-center justify-between gap-3"
+                  className="rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-3"
                   style={{
                     backgroundColor: theme.bgElevated,
-                    border: `1px solid ${theme.borderStrong}`,
+                    border: `1px solid ${theme.border}`,
                   }}
                 >
-                  <div className="text-sm font-medium" style={{ color: theme.text }}>
+                  <div className="text-xs sm:text-sm font-medium min-w-0" style={{ color: theme.text }}>
                     {step?.explanation || 'Ready to trace algorithm execution.'}
                   </div>
                   <span
                     className="text-[11px] font-mono px-2 py-0.5 rounded shrink-0"
-                    style={{ backgroundColor: theme.surface, color: theme.primary }}
+                    style={{ backgroundColor: theme.surface, color: theme.textMuted, border: `1px solid ${theme.border}` }}
                   >
-                    Frame #{(step?.id ?? 0) + 1}
+                    #{(step?.id ?? 0) + 1}
                   </span>
                 </div>
 
@@ -605,7 +597,7 @@ export function StudioShell({
 
                 {/* High-FPS Canvas / SVG Stage */}
                 <div
-                  className="rounded-2xl p-4 min-h-[360px] flex flex-col justify-center relative overflow-hidden"
+                  className="rounded-xl p-3 sm:p-4 min-h-[280px] sm:min-h-[340px] flex flex-col justify-center relative overflow-hidden"
                   style={{
                     backgroundColor: theme.surface,
                     border: `1px solid ${theme.border}`,
@@ -642,10 +634,10 @@ export function StudioShell({
               </div>
 
               {/* Right/Bottom Synchronized Code, Watcher & Pattern Drawer */}
-              <div className="xl:col-span-5 space-y-3">
+              <div className="xl:col-span-5 space-y-3 min-w-0">
                 {/* Drawer Tabs */}
                 <div
-                  className="grid grid-cols-4 gap-1 p-1 rounded-xl"
+                  className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl"
                   style={{ backgroundColor: theme.surface, border: `1px solid ${theme.border}` }}
                   role="tablist"
                 >
@@ -663,10 +655,10 @@ export function StudioShell({
                         role="tab"
                         aria-selected={active}
                         onClick={() => setRightTab(tab.id)}
-                        className="py-2 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer"
+                        className="py-1.5 sm:py-2 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer"
                         style={{
                           backgroundColor: active ? theme.primary : 'transparent',
-                          color: active ? (theme.isDark ? '#060913' : '#ffffff') : theme.textMuted,
+                          color: active ? theme.bg : theme.textMuted,
                         }}
                       >
                         {tab.label}

@@ -27,7 +27,7 @@ export function DPVisualizer({ step, theme }) {
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer"
               style={{
                 backgroundColor: viewMode === 'table' ? theme.primary : 'transparent',
-                color: viewMode === 'table' ? (theme.isDark ? '#060913' : '#fff') : theme.textMuted,
+                color: viewMode === 'table' ? theme.bg : theme.textMuted,
               }}
             >
               <Table className="w-3.5 h-3.5" /> Bottom-Up Table
@@ -37,8 +37,8 @@ export function DPVisualizer({ step, theme }) {
               onClick={() => setViewMode('memo-tree')}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer"
               style={{
-                backgroundColor: viewMode === 'memo-tree' ? theme.accent : 'transparent',
-                color: viewMode === 'memo-tree' ? '#fff' : theme.textMuted,
+                backgroundColor: viewMode === 'memo-tree' ? theme.primary : 'transparent',
+                color: viewMode === 'memo-tree' ? theme.bg : theme.textMuted,
               }}
             >
               <GitBranch className="w-3.5 h-3.5" /> Memo Recursion Tree

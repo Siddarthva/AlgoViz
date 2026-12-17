@@ -34,14 +34,14 @@ function highlightLineTokens(line, theme) {
         }
         if (/^\d+$/.test(tok)) {
           return (
-            <span key={i} style={{ color: theme.warning }}>
+            <span key={i} style={{ color: theme.textMuted }}>
               {tok}
             </span>
           );
         }
         if (KEYWORDS.has(tok)) {
           return (
-            <span key={i} style={{ color: theme.secondary, fontWeight: 600 }}>
+            <span key={i} style={{ color: theme.primary, fontWeight: 700 }}>
               {tok}
             </span>
           );
@@ -128,7 +128,7 @@ export function CodeDrawer({
                 className="px-2 py-1 rounded text-[11px] font-mono font-semibold transition-all cursor-pointer"
                 style={{
                   backgroundColor: active ? theme.primary : 'transparent',
-                  color: active ? (theme.isDark ? '#060913' : '#ffffff') : theme.textMuted,
+                  color: active ? theme.bg : theme.textMuted,
                 }}
                 aria-pressed={active}
               >

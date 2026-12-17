@@ -5,10 +5,10 @@ import { CATEGORIES } from '../../types/algorithm';
 
 const MotionDiv = motion.div;
 
-const DIFFICULTY_COLORS = {
-  Easy: '#10b981',
-  Medium: '#f59e0b',
-  Hard: '#ef4444',
+const DIFFICULTY_STYLES = {
+  Easy: { bg: 'rgba(250, 250, 250, 0.08)', color: '#d4d4d8' },
+  Medium: { bg: 'rgba(250, 250, 250, 0.14)', color: '#fafafa' },
+  Hard: { bg: 'rgba(250, 250, 250, 0.22)', color: '#ffffff' },
 };
 
 export function CommandPalette({
@@ -181,8 +181,8 @@ export function CommandPalette({
                           <span
                             className="text-[10px] font-mono px-1.5 py-0.5 rounded"
                             style={{
-                              backgroundColor: `${DIFFICULTY_COLORS[algo.difficulty]}22`,
-                              color: DIFFICULTY_COLORS[algo.difficulty],
+                              backgroundColor: DIFFICULTY_STYLES[algo.difficulty]?.bg,
+                              color: DIFFICULTY_STYLES[algo.difficulty]?.color,
                             }}
                           >
                             {algo.difficulty}
@@ -190,8 +190,9 @@ export function CommandPalette({
                           <span
                             className="text-[10px] font-mono px-1.5 py-0.5 rounded"
                             style={{
-                              backgroundColor: `${theme.accent}22`,
-                              color: theme.accent,
+                              backgroundColor: theme.bgElevated,
+                              color: theme.textMuted,
+                              border: `1px solid ${theme.border}`,
                             }}
                           >
                             {algo.patternName}

@@ -108,7 +108,7 @@ export function PredictQuizModal({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 cursor-pointer"
               style={{
                 backgroundColor: theme.primary,
-                color: theme.isDark ? '#060913' : '#ffffff',
+                color: theme.bg,
               }}
             >
               <span>Continue</span>

@@ -1,10 +1,10 @@
 import React from 'react';
 import { Lightbulb, AlertTriangle, Target, ExternalLink } from 'lucide-react';
 
-const DIFF_COLORS = {
-  Easy: '#10b981',
-  Medium: '#f59e0b',
-  Hard: '#ef4444',
+const DIFF_STYLES = {
+  Easy: { bg: 'rgba(250, 250, 250, 0.08)', color: '#d4d4d8' },
+  Medium: { bg: 'rgba(250, 250, 250, 0.14)', color: '#fafafa' },
+  Hard: { bg: 'rgba(250, 250, 250, 0.22)', color: '#ffffff' },
 };
 
 export function PatternTellCard({ algorithm, theme }) {
@@ -87,8 +87,8 @@ export function PatternTellCard({ algorithm, theme }) {
                   <span
                     className="text-[10px] font-mono px-1.5 py-0.5 rounded"
                     style={{
-                      backgroundColor: `${DIFF_COLORS[prob.difficulty]}22`,
-                      color: DIFF_COLORS[prob.difficulty],
+                      backgroundColor: DIFF_STYLES[prob.difficulty]?.bg,
+                      color: DIFF_STYLES[prob.difficulty]?.color,
                     }}
                   >
                     {prob.difficulty}

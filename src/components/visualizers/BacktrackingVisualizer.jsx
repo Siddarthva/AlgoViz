@@ -76,7 +76,7 @@ export function BacktrackingVisualizer({ step, theme }) {
                 return (
                   <div
                     key={`${r}-${c}`}
-                    className="w-10 h-10 rounded flex items-center justify-center font-mono font-bold text-sm transition-all"
+                    className="w-8 h-8 sm:w-10 sm:h-10 rounded flex items-center justify-center font-mono font-bold text-xs sm:text-sm transition-all"
                     style={{
                       backgroundColor: isActive
                         ? `${theme.primary}38`

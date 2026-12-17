@@ -1,23 +1,21 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ALL_ALGORITHMS, getAlgorithmById } from './algorithms/registry';
-import { THEMES } from './themes/themes';
+import { MONOCHROME_THEME } from './themes/themes';
 import {
   loadUserProgress,
   markAlgorithmCompleted,
   recordQuizResult,
   toggleBookmarkAlgorithm,
   updateLanguagePreference,
-  updateThemePreference,
 } from './engine/storage';
 import { decodeStudioStateFromUrl } from './engine/urlState';
-import { LandingPage } from './components/landing/LandingPage';
 import { StudioShell } from './components/studio/StudioShell';
 import { CommandPalette } from './components/common/CommandPalette';
 
 export default function App() {
   const [urlBoot] = useState(() => decodeStudioStateFromUrl());
   const [progress, setProgress] = useState(() => loadUserProgress());
-  const [mode, setMode] = useState(() => urlBoot.mode || 'landing'); // 'landing' | 'studio' | 'versus'
+  const [mode, setMode] = useState(() => urlBoot.mode || 'studio'); // 'studio' | 'versus'
   const [selectedAlgoId, setSelectedAlgoId] = useState(
     () => (urlBoot.algoId && getAlgorithmById(urlBoot.algoId)?.id) || ALL_ALGORITHMS[0].id
   );
@@ -26,7 +24,7 @@ export default function App() {
   );
   const [paletteOpen, setPaletteOpen] = useState(false);
 
-  const theme = THEMES[progress.theme] || THEMES['cyber-dark'];
+  const theme = MONOCHROME_THEME;
 
   useEffect(() => {
     const onGlobalShortcut = (e) => {
@@ -37,10 +35,6 @@ export default function App() {
     };
     window.addEventListener('keydown', onGlobalShortcut);
     return () => window.removeEventListener('keydown', onGlobalShortcut);
-  }, []);
-
-  const handleSelectTheme = useCallback((themeId) => {
-    setProgress((prev) => updateThemePreference(prev, themeId));
   }, []);
 
   const handleLanguageChange = useCallback((lang) => {
@@ -73,38 +67,23 @@ export default function App() {
 
   return (
     <>
-      {mode === 'landing' ? (
-        <LandingPage
-          algorithms={ALL_ALGORITHMS}
-          progress={progress}
-          theme={theme}
-          themeId={theme.id}
-          onSelectTheme={handleSelectTheme}
-          onLaunchStudio={handleLaunchAlgo}
-          onOpenVersus={() => setMode('versus')}
-          onOpenPalette={() => setPaletteOpen(true)}
-        />
-      ) : (
-        <StudioShell
-          algorithms={ALL_ALGORITHMS}
-          selectedAlgoId={selectedAlgoId}
-          onSelectAlgo={setSelectedAlgoId}
-          customInput={customInputs[selectedAlgoId]}
-          onChangeInput={handleUpdateCustomInput}
-          initialStep={urlBoot.step || 0}
-          mode={mode}
-          onChangeMode={setMode}
-          theme={theme}
-          themeId={theme.id}
-          onSelectTheme={handleSelectTheme}
-          progress={progress}
-          onMarkComplete={handleMarkComplete}
-          onToggleBookmark={handleToggleBookmark}
-          onQuizResult={handleQuizResult}
-          onLanguageChange={handleLanguageChange}
-          onOpenPalette={() => setPaletteOpen(true)}
-        />
-      )}
+      <StudioShell
+        algorithms={ALL_ALGORITHMS}
+        selectedAlgoId={selectedAlgoId}
+        onSelectAlgo={setSelectedAlgoId}
+        customInput={customInputs[selectedAlgoId]}
+        onChangeInput={handleUpdateCustomInput}
+        initialStep={urlBoot.step || 0}
+        mode={mode}
+        onChangeMode={setMode}
+        theme={theme}
+        progress={progress}
+        onMarkComplete={handleMarkComplete}
+        onToggleBookmark={handleToggleBookmark}
+        onQuizResult={handleQuizResult}
+        onLanguageChange={handleLanguageChange}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
 
       <CommandPalette
         isOpen={paletteOpen}

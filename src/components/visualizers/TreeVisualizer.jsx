@@ -176,7 +176,7 @@ export function TreeVisualizer({ step, theme }) {
                     fontSize="11"
                     fontWeight="bold"
                     fontFamily="monospace"
-                    fill={isCurrent && theme.isDark ? '#060913' : '#ffffff'}
+                    fill={isCurrent ? theme.bg : '#fafafa'}
                   >
                     {String(node.value).slice(0, 7)}
                   </text>

@@ -100,7 +100,7 @@ export const CATEGORIES = [
     name: 'Sorting & Searching',
     shortName: 'Sort & Search',
     description: 'Comparison & linear-time sorts, binary search & search on answer.',
-    accentColor: '#00f0ff',
+    accentColor: '#fafafa',
   },
   {
     id: 'arrays-strings',
@@ -108,7 +108,7 @@ export const CATEGORIES = [
     name: 'Arrays, Strings & Pointer Patterns',
     shortName: 'Arrays & Strings',
     description: 'Two pointers, sliding windows, prefix sums, intervals & string matching.',
-    accentColor: '#38bdf8',
+    accentColor: '#d4d4d8',
   },
   {
     id: 'linked-stacks-queues',
@@ -116,7 +116,7 @@ export const CATEGORIES = [
     name: 'Linked Lists, Stacks & Queues',
     shortName: 'Lists & Stacks',
     description: 'In-place reversal, Floyd cycle, LRU cache, monotonic stack & deque.',
-    accentColor: '#a78bfa',
+    accentColor: '#a1a1aa',
   },
   {
     id: 'hashing-bits',
@@ -124,7 +124,7 @@ export const CATEGORIES = [
     name: 'Hashing & Bit Manipulation',
     shortName: 'Hash & Bits',
     description: 'Separate chaining, open addressing & binary register bit tricks.',
-    accentColor: '#f472b6',
+    accentColor: '#e4e4e7',
   },
   {
     id: 'trees-heaps-tries',
@@ -132,7 +132,7 @@ export const CATEGORIES = [
     name: 'Trees, Heaps & Tries',
     shortName: 'Trees & Heaps',
     description: 'BST, AVL/RB balancing, traversals, views, heaps, Trie, Segment & Fenwick trees.',
-    accentColor: '#10b981',
+    accentColor: '#d4d4d8',
   },
   {
     id: 'graphs-flow',
@@ -140,7 +140,7 @@ export const CATEGORIES = [
     name: 'Graphs & Network Flow',
     shortName: 'Graphs & Flow',
     description: 'BFS/DFS, Dijkstra, Bellman-Ford, Floyd-Warshall, A*, MST, DSU, Tarjan & Max Flow.',
-    accentColor: '#f59e0b',
+    accentColor: '#fafafa',
   },
   {
     id: 'dynamic-programming',
@@ -148,7 +148,7 @@ export const CATEGORIES = [
     name: 'Dynamic Programming',
     shortName: 'DP',
     description: 'Toggleable Memoization Recursion Tree & Bottom-Up Tabulation with Traceback.',
-    accentColor: '#ec4899',
+    accentColor: '#e4e4e7',
   },
   {
     id: 'backtracking',
@@ -156,7 +156,7 @@ export const CATEGORIES = [
     name: 'Backtracking & Recursion',
     shortName: 'Backtracking',
     description: 'N-Queens, Sudoku, Maze, Subsets, Permutations & state-space trees.',
-    accentColor: '#8b5cf6',
+    accentColor: '#a1a1aa',
   },
   {
     id: 'greedy',
@@ -164,7 +164,7 @@ export const CATEGORIES = [
     name: 'Greedy Algorithms',
     shortName: 'Greedy',
     description: 'Activity selection, fractional knapsack, Huffman coding & jump game.',
-    accentColor: '#22c55e',
+    accentColor: '#d4d4d8',
   },
   {
     id: 'geometry-math',
@@ -172,6 +172,6 @@ export const CATEGORIES = [
     name: 'Computational Geometry & Math',
     shortName: 'Geometry & Math',
     description: 'Convex Hull (Graham Scan / Monotone Chain) & Sieve of Eratosthenes.',
-    accentColor: '#06b6d4',
+    accentColor: '#fafafa',
   },
 ];

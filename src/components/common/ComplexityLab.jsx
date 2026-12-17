@@ -24,9 +24,9 @@ export function ComplexityLab({ complexity, inputSize = 16, theme }) {
     const samples = 24;
 
     const curves = [
-      { key: 'worst', label: `Worst: ${complexity.timeWorst}`, type: complexity.curveWorst, color: theme.error },
-      { key: 'avg', label: `Avg: ${complexity.timeAverage}`, type: complexity.curveAverage, color: theme.primary },
-      { key: 'best', label: `Best: ${complexity.timeBest}`, type: complexity.curveBest, color: theme.success },
+      { key: 'worst', label: `Worst: ${complexity.timeWorst}`, type: complexity.curveWorst, color: '#71717a', dash: '4 3' },
+      { key: 'avg', label: `Avg: ${complexity.timeAverage}`, type: complexity.curveAverage, color: '#fafafa', dash: undefined },
+      { key: 'best', label: `Best: ${complexity.timeBest}`, type: complexity.curveBest, color: '#a1a1aa', dash: '2 2' },
     ];
 
     const maxY = Math.max(
@@ -58,7 +58,7 @@ export function ComplexityLab({ complexity, inputSize = 16, theme }) {
     });
 
     return { width, height, padX, padY, plotW, plotH, maxN, markerX, markers };
-  }, [complexity, nVal, theme.error, theme.primary, theme.success]);
+  }, [complexity, nVal]);
 
   return (
     <div
@@ -114,7 +114,7 @@ export function ComplexityLab({ complexity, inputSize = 16, theme }) {
         />
         {chartData.markers.map((m) => (
           <g key={m.key}>
-            <path d={m.path} fill="none" stroke={m.color} strokeWidth={2} strokeLinecap="round" />
+            <path d={m.path} fill="none" stroke={m.color} strokeWidth={m.key === 'avg' ? 2.2 : 1.6} strokeDasharray={m.dash} strokeLinecap="round" />
             <circle cx={chartData.markerX} cy={m.markerY} r={3.5} fill={m.color} />
           </g>
         ))}

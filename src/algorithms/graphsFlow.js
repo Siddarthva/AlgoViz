@@ -1025,7 +1025,7 @@ def union(x, y):
       const onStack = {};
       const st = [];
       const sccColors = {};
-      const palette = ['#10b981', '#00f0ff', '#f59e0b', '#ec4899', '#8b5cf6'];
+      const palette = ['#52525b', '#3f3f46', '#71717a', '#27272a', '#18181b'];
       let timer = 0;
       let sccCount = 0;
 

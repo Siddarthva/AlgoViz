@@ -23,12 +23,7 @@ export function decodeStudioStateFromUrl() {
     const stepRaw = params.get('step');
     const step = stepRaw !== null ? Math.max(0, parseInt(stepRaw, 10) || 0) : undefined;
     const viewParam = params.get('view');
-    const mode =
-      viewParam === 'studio' || viewParam === 'versus' || viewParam === 'landing'
-        ? viewParam
-        : algoId
-        ? 'studio'
-        : undefined;
+    const mode = viewParam === 'versus' ? 'versus' : 'studio';
     let input = undefined;
     const encodedInput = params.get('input');
     if (encodedInput) {

@@ -159,11 +159,14 @@ export function GraphVisualizer({ step, theme, kind, customInput, onUpdateInput 
               return (
                 <div
                   key={key}
-                  className="w-11 h-11 rounded-lg flex flex-col items-center justify-center font-mono text-[10px] font-bold transition-all"
+                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg flex flex-col items-center justify-center font-mono text-[10px] font-bold transition-all"
                   style={{
                     backgroundColor: bg,
                     border: `1px solid ${isActive ? theme.primary : theme.border}`,
-                    color: '#ffffff',
+                    color:
+                      (aux.mode !== 'oranges' && (isStart || isEnd || isPath || isActive))
+                        ? theme.bg
+                        : theme.text,
                   }}
                 >
                   {aux.mode === 'oranges' ? (
@@ -364,7 +367,7 @@ export function GraphVisualizer({ step, theme, kind, customInput, onUpdateInput 
                     fontSize="12"
                     fontWeight="bold"
                     fontFamily="monospace"
-                    fill={isCurr && theme.isDark ? '#060913' : '#ffffff'}
+                    fill={isCurr ? theme.bg : '#fafafa'}
                   >
                     {node.label || node.id}
                   </text>

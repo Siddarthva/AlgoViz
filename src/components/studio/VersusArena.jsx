@@ -179,7 +179,7 @@ export function VersusArena({ algorithms, theme }) {
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
             className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer"
-            style={{ backgroundColor: theme.primary, color: theme.isDark ? '#060913' : '#fff' }}
+            style={{ backgroundColor: theme.primary, color: theme.bg }}
           >
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             <span>{isPlaying ? 'Pause Race' : 'Start Race'}</span>

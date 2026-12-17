@@ -76,8 +76,8 @@ export function PointerStringVisualizer({ step, theme, kind }) {
                   style={{
                     left: `${leftPct}%`,
                     width: `${widthPct}%`,
-                    backgroundColor: active ? theme.primary : merged ? theme.success : theme.accent,
-                    color: '#fff',
+                    backgroundColor: active ? theme.primary : merged ? theme.nodeSorted : theme.node,
+                    color: active || merged ? theme.bg : theme.text,
                   }}
                 >
                   [{iv[0]}, {iv[1]}]
